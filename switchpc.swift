@@ -74,14 +74,9 @@ func toggleInput() {
         switching = true
         defer { switching = false }
 
+        // readInput() は有効値か nil のみ返す。読取失敗時は直近設定値で代用して反転。
         let current = readInput()
-        let target: Int
-        switch current {
-        case macInput:   target = otherInput
-        case otherInput: target = macInput
-        default:         // 読取失敗(0等)。自分の直近設定値から反転して判定
-            target = (lastSetInput == macInput) ? otherInput : macInput
-        }
+        let target = (current ?? lastSetInput) == macInput ? otherInput : macInput
         log("入力切替: 現在=\(current.map(String.init) ?? "不明") → \(target)")
 
         // set を送り、反映されたか確認。ダメなら一度だけ再送。
