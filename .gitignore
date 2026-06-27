@@ -1,0 +1,4 @@
+# ビルド成果物(swiftc 出力バイナリ)
+/switchpc
+# macOS
+.DS_Store
